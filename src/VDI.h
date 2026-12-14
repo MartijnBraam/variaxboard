@@ -1,7 +1,10 @@
 #pragma once
 #include <MIDI.h>
 
-#define VDI_CMD_UNKNOWN_14 (0x14)
+#define MAXU24 (0xFFFFFF)
+#define MAXI24 (0xFFFFFF >> 1)
+
+#define VDI_CMD_MAGNETICS_BLEND (0x14)
 #define VDI_CMD_UNKNOWN_18 (0x18)
 #define VDI_CMD_MIDI_OUTPUT (0x2A)
 

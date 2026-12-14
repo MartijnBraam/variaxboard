@@ -76,16 +76,16 @@ void VDI::printSysExUSB(const byte* data, uint16_t len) {
         }
         auto cmd = data[6];
         switch (cmd) {
-        case VDI_CMD_UNKNOWN_14:
+        case VDI_CMD_MAGNETICS_BLEND:
             {
-                // 12 bytes, 2 values?
-                auto val1 = get_u24(data + 7);
-                auto val2 = get_u24(data + 7 + 6);
-                Serial.printf("VDI: command 0x14 %d %d\n", val1, val2);
+                auto model = get_u24(data + 7);
+                auto magnetics = get_u24(data + 7 + 6);
+                Serial.printf("PC: magnetics blend: model %f magnetics %f\n", (float)model / (float)MAXI24,
+                              (float)magnetics / (float)MAXI24);
             }
             break;
         case VDI_CMD_UNKNOWN_18:
-            Serial.printf("VDI: command 0x18 %02X %02X\n", data[7], data[8]);
+            Serial.printf("PC: command 0x18 %02X %02X\n", data[7], data[8]);
             break;
         case VDI_CMD_MIDI_OUTPUT:
             Serial.printf("PC: MIDI output %d\n", data[7]);
